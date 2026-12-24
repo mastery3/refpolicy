@@ -146,6 +146,7 @@ optional_policy(`
 
 optional_policy(`
 	gnome_dbus_chat_gconfd(ooffice_t)
+	gnome_mmap_read_xdg_config_files(ooffice_t)
 	gnome_stream_connect_gconf(ooffice_t)
 ')
 
