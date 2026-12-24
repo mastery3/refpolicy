@@ -42,7 +42,17 @@ type ooffice_home_t;
 userdom_user_home_content(ooffice_home_t)
 
 type ooffice_tmp_t;
-files_tmp_file(ooffice_tmp_t)
+userdom_user_tmp_file(ooffice_tmp_t)
+
+type ooffice_tmpfs_t;
+userdom_user_tmpfs_file(ooffice_tmpfs_t)
+
+type ooffice_xdg_config_t;
+xdg_config_content(ooffice_xdg_config_t)
+
+optional_policy(`
+	wayland_client_tmpfs(ooffice_tmpfs_t)
+')
 
 ##############################
 #
@@ -64,6 +74,13 @@ manage_files_pattern(ooffice_t, ooffice_tmp_t, ooffice_tmp_t)
 manage_lnk_files_pattern(ooffice_t, ooffice_tmp_t, ooffice_tmp_t)
 manage_sock_files_pattern(ooffice_t, ooffice_tmp_t, ooffice_tmp_t)
 files_tmp_filetrans(ooffice_t, ooffice_tmp_t, { dir file lnk_file sock_file })
+
+mmap_manage_files_pattern(ooffice_t, ooffice_tmpfs_t, ooffice_tmpfs_t)
+fs_tmpfs_filetrans(ooffice_t, ooffice_tmpfs_t, { file dir })
+
+manage_dirs_pattern(ooffice_t, ooffice_xdg_config_t, ooffice_xdg_config_t)
+mmap_manage_files_pattern(ooffice_t, ooffice_xdg_config_t, ooffice_xdg_config_t)
+xdg_config_filetrans(ooffice_t, ooffice_xdg_config_t, { dir file })
 
 can_exec(ooffice_t, ooffice_exec_t)
 
@@ -156,4 +173,5 @@ optional_policy(`
 	xserver_read_xdm_tmp_files(ooffice_t)
 	xserver_stream_connect(ooffice_t)
 	xserver_stream_connect_xdm(ooffice_t)
+	xserver_user_x_domain_template(ooffice, ooffice_t, ooffice_tmpfs_t)
 ')

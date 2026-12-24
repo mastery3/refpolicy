@@ -31,6 +31,7 @@ template(`ooffice_role',`
 		attribute_role ooffice_roles;
 		type ooffice_t, ooffice_exec_t;
 		type ooffice_home_t;
+		type ooffice_xdg_config_t;
 	')
 
 	roleattribute $4 ooffice_roles;
@@ -46,6 +47,8 @@ template(`ooffice_role',`
 	allow $2 ooffice_home_t:file { manage_file_perms relabel_file_perms };
 	allow $2 ooffice_home_t:lnk_file { manage_lnk_file_perms relabel_lnk_file_perms };
 	userdom_user_home_dir_filetrans($2, ooffice_home_t, dir, ".openoffice")
+
+	xdg_config_filetrans($2, ooffice_xdg_config_t, dir, "libreoffice")
 
 	optional_policy(`
 		ooffice_dbus_chat($3)
